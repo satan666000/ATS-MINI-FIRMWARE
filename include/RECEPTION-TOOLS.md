@@ -5,7 +5,7 @@ Para abrir esta guía en el idioma de Windows, guarda también ambos archivos
 `RECEPTION-TOOLS*.md` junto al puente y pulsa **Herramientas de recepción**
 en el panel abierto desde `http://127.0.0.1:8765`.
 ## Panel web local
-Abre `KALIMAN-DASHBOARD.html` en Chrome o Edge. Conecta el ATS con un cable USB de datos, espera a que termine la animación y cierra el monitor serie de Schematik. Pulsa **Conectar USB** y selecciona el puerto del ATS. El panel no necesita Internet ni instala un servidor en la radio. Si el puerto se reinicia al abrirlo, espera seis segundos y vuelve a conectar. Desconecta el panel antes de usar Deploy.
+Abre `KALIMAN-DASHBOARD.html` en Chrome o Edge. Conecta el ATS con un cable USB de datos, espera a que termine la animación y cierra cualquier monitor serie abierto. Pulsa **Conectar USB** y selecciona el puerto del ATS. El panel no necesita Internet ni instala un servidor en la radio. Si el puerto se reinicia al abrirlo, espera seis segundos y vuelve a conectar. Desconecta el panel antes de cargar firmware.
 
 ## Audio para CW y FT8
 Conecta auriculares del ATS a una entrada de línea del PC o de una interfaz USB de audio con entrada de línea. El USB de control del ATS no lleva audio. Empieza con el volumen bajo y evita que el medidor de entrada se sature. No uses una salida de altavoz amplificada ni una entrada de micrófono con alimentación como sustituto de la entrada de línea.

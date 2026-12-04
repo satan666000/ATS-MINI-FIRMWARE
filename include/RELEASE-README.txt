@@ -7,7 +7,7 @@ Este paquete usa huge_app.csv y NO habilita actualizaciones OTA.
 firmware.bin es solo la aplicación; no es una copia completa de la memoria.
 FLASH-OFFSETS.txt indica las posiciones de los cuatro archivos para recuperación USB.
 SHA256SUMS.txt permite comprobar integridad, no es una firma digital.
-La compilación de GitHub es independiente de Schematik: probar el paquete
+La compilación de GitHub es independiente del entorno local: probar el paquete
 por USB en el equipo correcto antes de recomendarlo a otras personas.
 Publicar una Release NO instala nada automáticamente en el radio.
 Conservar las licencias y avisos de las dependencias y del parche SSB.
