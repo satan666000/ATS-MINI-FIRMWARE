@@ -15,9 +15,18 @@ permissions:
 jobs:
   build:
     runs-on: ubuntu-latest
+    outputs:
+      version: ${{ steps.version.outputs.version }}
     steps:
       - name: Check out source
         uses: actions/checkout@v7
+
+      - name: Detect firmware version
+        id: version
+        run: |
+          v=$(grep -oP 'FIRMWARE_VERSION\s*=\s*"\K[^"]+' main.cpp | head -n1)
+          [ -n "$v" ] || { echo "FIRMWARE_VERSION not found in main.cpp"; exit 1; }
+          echo "version=$v" >> "$GITHUB_OUTPUT"
 
       - name: Set up Python
         uses: actions/setup-python@v7
@@ -77,7 +86,7 @@ jobs:
           path: release/
 
   publish-release:
-    if: github.event_name == 'push' && startsWith(github.ref, 'refs/tags/')
+    if: github.event_name == 'push' && (startsWith(github.ref, 'refs/tags/') || github.ref == 'refs/heads/main')
     needs: build
     runs-on: ubuntu-latest
     permissions:
@@ -92,11 +101,17 @@ jobs:
       - name: Publish GitHub release
         env:
           GH_TOKEN: ${{ github.token }}
-          RELEASE_TAG: ${{ github.ref_name }}
+          VERSION: ${{ needs.build.outputs.version }}
+          REF_TYPE: ${{ github.ref_type }}
+          REF_NAME: ${{ github.ref_name }}
+          SHA: ${{ github.sha }}
+          REPO: ${{ github.repository }}
         run: |
-          if gh release view "$RELEASE_TAG" >/dev/null 2>&1; then
-            echo "Release $RELEASE_TAG already exists; it will not be overwritten."
+          # Tag pushes use their tag; pushes to main auto-create the tag from FIRMWARE_VERSION.
+          if [ "$REF_TYPE" = "tag" ]; then RELEASE_TAG="$REF_NAME"; else RELEASE_TAG="$VERSION"; fi
+          if gh release view "$RELEASE_TAG" --repo "$REPO" >/dev/null 2>&1; then
+            echo "Release $RELEASE_TAG already exists; nothing to publish."
             exit 0
           fi
           gh release create "$RELEASE_TAG" release/*.bin release/*.txt release/*.zip \
-            --verify-tag --generate-notes --title "KALIMAN $RELEASE_TAG"
+            --repo "$REPO" --target "$SHA" --generate-notes --title "KALIMAN $RELEASE_TAG"

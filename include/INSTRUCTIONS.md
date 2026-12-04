@@ -1,9 +1,9 @@
 # Publicación automática de KALIMAN
 
 Preparado para https://github.com/satan666000/ATS-MINI-FIRMWARE.
-No se ha subido ni activado desde Schematik.
+No se ha subido ni activado automáticamente.
 
-## Archivos preparados en Schematik
+## Archivos preparados
 Los archivos están dentro de `include/github-publishing/` para que formen
 parte del proyecto entregable. Al guardarlos en GitHub, usa estas rutas:
 - `release.yml.txt` → `.github/workflows/release.yml`
@@ -31,10 +31,16 @@ No conserves la terminación `.txt` en los primeros dos archivos de destino.
 4. Comprueba en **Actions → Publicar KALIMAN** que termina en verde y que la
    Release contiene los binarios, ZIP, posiciones de carga y sumas SHA-256.
 
-## Cada actualización
+## Automático
+Al hacer push a `main`, el flujo `.github/workflows/firmware.yml` lee
+`FIRMWARE_VERSION` de `main.cpp`; si no existe una Release con esa versión,
+crea la etiqueta y la Release con los binarios. Solo hay que subir el número
+de versión. Los pasos manuales de abajo ya no son necesarios.
+
+## Cada actualización (manual, opcional)
 Guarda los cambios del código en GitHub, aumenta `FIRMWARE_VERSION` y crea su
 etiqueta `vX.Y.Z`. GitHub compilará y publicará esa versión. No se publican todos
-los commits ni se envían cambios desde Schematik a GitHub automáticamente.
+los commits ni se envían cambios a GitHub automáticamente.
 
 Si ya hay una Release publicada para esa etiqueta, el paso de publicación
 fallará a propósito: no reemplaza archivos anteriores silenciosamente.

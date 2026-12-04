@@ -1,7 +1,7 @@
 # Reception Tools for Windows
 
 ## Local dashboard
-Open KALIMAN-DASHBOARD.html in Chrome or Edge. Connect the ATS with a USB data cable, wait for startup to finish, and close Schematik's serial monitor. Click the USB connect button and select the ATS port. If opening the port restarts the radio, wait six seconds before reconnecting. Disconnect the dashboard before using Deploy.
+Open KALIMAN-DASHBOARD.html in Chrome or Edge. Connect the ATS with a USB data cable, wait for startup to finish, and close any open serial monitor. Click the USB connect button and select the ATS port. If opening the port restarts the radio, wait six seconds before reconnecting. Disconnect the dashboard before uploading firmware.
 
 ## Audio for CW and FT8
 Connect the ATS headphone jack to a line input on the PC or a USB audio interface. The ATS USB control connection does not carry audio. Start with low volume and avoid clipping. Do not use an amplified speaker output or a powered microphone input.
