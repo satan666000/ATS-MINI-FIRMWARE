@@ -107,21 +107,21 @@ Install the PlatformIO version used by CI and build the ATS Mini environment:
 
 ```bash
 python -m pip install platformio==6.1.18
-pio run --project-conf ci/platformio-release.ini -e ats-mini
+pio run -e ats-mini
 ```
 
-GitHub Actions builds the firmware for pushes and pull requests. Release tags must use the `X.Y.Z` format and match `FIRMWARE_VERSION` in `main.cpp`.
+GitHub Actions builds the firmware for pushes and pull requests. Release tags must use the `X.Y.Z` format and match `FIRMWARE_VERSION` in `src/app/Core.h`.
 
 ### Project structure
 
 | Path | Description |
 | :--- | :--- |
-| `main.cpp` | Firmware application and radio behavior |
+| `src/main.cpp`, `src/app/*.h` | Firmware entry point and application modules (bands, theme, tuning, UI, Wi-Fi, CW, input, USB) |
 | `Display.h` | ATS Mini display driver |
 | `Languages.h` | User-interface translations |
 | `SSBPatch.h` | SSB patch implementation; subject to separate terms |
 | `include/Remote.h` | Remote-control implementation, not enabled in the current build |
-| `ci/platformio-release.ini` | PlatformIO release-build configuration |
+| `platformio.ini` | PlatformIO build configuration |
 | `.github/workflows/firmware.yml` | Firmware build and release workflow |
 
 ### Support
@@ -203,21 +203,21 @@ Instala la misma versión de PlatformIO que utiliza CI y compila el entorno ATS 
 
 ```bash
 python -m pip install platformio==6.1.18
-pio run --project-conf ci/platformio-release.ini -e ats-mini
+pio run -e ats-mini
 ```
 
-GitHub Actions compila el firmware en cada envío de cambios y pull request. Las etiquetas de versión deben tener el formato `X.Y.Z` y coincidir con `FIRMWARE_VERSION` en `main.cpp`.
+GitHub Actions compila el firmware en cada envío de cambios y pull request. Las etiquetas de versión deben tener el formato `X.Y.Z` y coincidir con `FIRMWARE_VERSION` en `src/app/Core.h`.
 
 ### Estructura del proyecto
 
 | Ruta | Descripción |
 | :--- | :--- |
-| `main.cpp` | Aplicación del firmware y comportamiento de la radio |
+| `src/main.cpp`, `src/app/*.h` | Punto de entrada y módulos de la aplicación (bandas, tema, sintonía, UI, Wi-Fi, CW, entrada, USB) |
 | `Display.h` | Controlador de pantalla del ATS Mini |
 | `Languages.h` | Traducciones de la interfaz |
 | `SSBPatch.h` | Implementación del parche SSB; sujeto a términos independientes |
 | `include/Remote.h` | Implementación del control remoto, no habilitada en la compilación actual |
-| `ci/platformio-release.ini` | Configuración de compilación de lanzamiento con PlatformIO |
+| `platformio.ini` | Configuración de compilación con PlatformIO |
 | `.github/workflows/firmware.yml` | Flujo de compilación y publicación del firmware |
 
 ### Soporte

@@ -4,6 +4,14 @@
 #if !defined(LILYGO_SI473X)
 #include <esp_rom_gpio.h>
 #include <hal/gpio_ll.h>
+#if ESP_IDF_VERSION >= ESP_IDF_VERSION_VAL(5, 0, 0)
+// Removed from the HAL in IDF 5; same register semantics as the old helper.
+static inline void gpio_ll_set_output_enable_ctrl(gpio_dev_t *hw, uint8_t gpio, bool ctrl_by_periph, bool oen_inv)
+{
+hw->func_out_sel_cfg[gpio].oen_sel = ctrl_by_periph ? 0 : 1;
+hw->func_out_sel_cfg[gpio].oen_inv_sel = oen_inv;
+}
+#endif
 #endif
 #define LCD_ID_ORIGINAL 0x8181B3
 #define LCD_ID_HIGH_GAMMA 0x858552
