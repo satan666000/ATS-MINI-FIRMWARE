@@ -46,5 +46,5 @@ VfoState vfo[2]={{9950,0,0,0,2},{7100,0,37,1,2}};
 void selectBand(bool showLoading);
 
 const char* regionNames[]={"Global / libre","R1 Europa / Africa","R2 Americas","R3 Asia / Oceania","Japon","Brasil","OIRT historica"};
-const char* themeNames[]={"Oceano","Ambar","Bosque","Claro","Violeta","Rojo nocturno","Grafito","Retro verde","Atardecer","Hielo","Rosa","Arena","Space","Neon","Lava","Selva","Dorado","Coral","Cobre","Caramelo","Aurora","Rainbow oscuro","Monitor ECG","Medianoche","Zafiro","Esmeralda","Rubi","Plasma","Nordico","Marfil","Sepia","Petroleo","Ultravioleta","Terminal ambar","Cian nocturno"};
+const char* themeNames[]={"Oceano","Ambar","Bosque","Claro","Violeta","Rojo nocturno","Grafito","Retro verde","Atardecer","Hielo","Rosa","Arena","Space","Neon","Lava","Selva","Dorado","Coral","Cobre","Caramelo","Aurora","Rainbow oscuro","Monitor ECG","Medianoche","Zafiro","Esmeralda","Rubi","Plasma","Nordico","Marfil","Sepia","Petroleo","Ultravioleta","Terminal ambar","Cian nocturno","Kaliman","Carbon","Alba"};
 constexpr int THEME_COUNT=sizeof(themeNames)/sizeof(themeNames[0]);
